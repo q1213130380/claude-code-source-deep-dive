@@ -1,14 +1,27 @@
 # Claude Code 源码解剖：上下文、记忆、工具与多 Agent 内核
 
-这是一组围绕 Claude Code 内部机制的源码阅读笔记，重点梳理它如何组织 System Prompt、上下文、记忆、工具调用、权限、Skills、多 Agent 和 SDK 事件流。
+这是一组面向开发者的 Claude Code 源码解析笔记，试图回答一个核心问题：
+
+> Claude Code 这样的 AI 编程 Agent，究竟是如何组织 Prompt、上下文、记忆、工具调用、权限控制、Skills 和多 Agent 协作的？
+
+仓库重点拆解 Claude Code / Claude Agent / AI Agent Runtime 的内部链路，包括 System Prompt、User Context、Prompt Cache、Context Management、上下文压缩、Auto-Compact、Session Memory、Memory 管理、Tool Use、MCP、Hooks、权限系统、Skills、Subagent、Fork Agent、Coordinator Mode、Multi-Agent、多 Agent 协作和 SDK 事件流。
 
 > 说明：本文档为个人源码阅读、日志观察和机制推演整理，不是 Anthropic 官方文档。不同版本的 Claude Code 实现可能变化，请以实际源码和运行日志为准。
+
+## 核心看点
+
+- Claude Code 的 System Prompt、messages、tools 到底如何分工
+- 上下文为什么会被压缩，以及 Microcompact、Auto-Compact、Traditional Compact、Session Memory Compact 的区别
+- Claude Code 如何把工具、MCP、Skills 和权限系统串成一条执行链路
+- Subagent、Fork Agent、Coordinator Mode、Team Mode 分别解决什么问题
+- SDK 与 `claude.exe` 在一次会话中如何初始化、发送消息、返回结果
 
 ## 适合谁读
 
 - 想理解 Claude Code 为什么能处理长任务、复杂工具调用和多 Agent 协作的人
 - 正在研究 Agent Runtime、Tool Use、Context Management、Memory、Prompt Cache 的开发者
 - 想从工程实现角度拆解 Claude Code 架构设计的人
+- 正在做 AI 编程工具、Agent 框架、LLM 应用工程化的人
 
 ## 阅读路线
 
@@ -42,4 +55,4 @@
 
 ## 关键词
 
-Claude Code, Agent Runtime, Tool Use, Skills, Multi-Agent, Context Management, Memory, Prompt Cache, Auto-Compact, Session Memory
+Claude Code, Claude Agent, AI Agent, Agent Runtime, LLM Agent, Coding Agent, AI Coding, Source Code Analysis, System Prompt, User Context, Prompt Engineering, Prompt Cache, Context Management, Context Compaction, Auto-Compact, Microcompact, Session Memory, Memory Management, Tool Use, Tool Calling, MCP, Hooks, Permission System, Skills, Subagent, Fork Agent, Coordinator Mode, Team Mode, Multi-Agent, Multi-Agent Architecture, SDK Event Stream
